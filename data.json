@@ -1,0 +1,40 @@
+{
+  "business": {
+    "name": "Spa Nest",
+    "tagline": "Relax. Rejuvenate. Restore.",
+    "location": "Vasai West, Palghar, Maharashtra – 401202",
+    "phone": "+91 99999 99999",
+    "whatsapp": "919999999999",
+    "hours": "Daily: 10:00 AM – 10:00 PM",
+    "offer": "20% OFF on first visit",
+    "rating": "4.9",
+    "totalReviews": "500+",
+    "therapists": "10+",
+    "services": "18+"
+  },
+  "services": [
+    { "name": "Thai Massage", "duration": "60–90 min", "price": "₹1,499", "tag": "Signature" },
+    { "name": "Swedish Massage", "duration": "60 min", "price": "₹1,299", "tag": "Popular" },
+    { "name": "Body Massage", "duration": "60 min", "price": "₹999", "tag": "Classic" },
+    { "name": "Balinese Massage", "duration": "90 min", "price": "₹1,799", "tag": "Exotic" },
+    { "name": "Four Hand Massage", "duration": "60 min", "price": "₹2,499", "tag": "Luxury" },
+    { "name": "Aromatherapy Massage", "duration": "60 min", "price": "₹1,399", "tag": "Popular" },
+    { "name": "Deep Tissue Massage", "duration": "60–90 min", "price": "₹1,599", "tag": "Therapeutic" },
+    { "name": "Couples Massage", "duration": "90 min", "price": "₹2,999", "tag": "Romantic" },
+    { "name": "Chocolate Massage", "duration": "60 min", "price": "₹1,699", "tag": "Indulgence" },
+    { "name": "Lomi Lomi Massage", "duration": "90 min", "price": "₹1,999", "tag": "Exotic" },
+    { "name": "Hot Stone Massage", "duration": "75 min", "price": "₹1,899", "tag": "Premium" },
+    { "name": "Potli Massage", "duration": "60 min", "price": "₹1,499", "tag": "Ayurvedic" },
+    { "name": "Sports Massage", "duration": "60 min", "price": "₹1,299", "tag": "Active" },
+    { "name": "Jacuzzi Milk Bath", "duration": "45 min", "price": "₹1,299", "tag": "Luxurious" },
+    { "name": "Jacuzzi Honey Bath", "duration": "45 min", "price": "₹1,399", "tag": "Exclusive" },
+    { "name": "Oil Massage", "duration": "60 min", "price": "₹999", "tag": "Classic" },
+    { "name": "French Aroma Massage", "duration": "75 min", "price": "₹1,799", "tag": "Signature" },
+    { "name": "Bamboo Massage", "duration": "60 min", "price": "₹1,599", "tag": "Unique" }
+  ],
+  "social": {
+    "instagram": "#",
+    "facebook": "#",
+    "google_maps": "https://maps.google.com/?q=Vasai+West+Spa"
+  }
+}

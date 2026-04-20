@@ -1,0 +1,226 @@
+// =============================================
+// ANIMATION ORCHESTRATION TASK FILE
+// For premium Spa Nest animations
+// =============================================
+
+{
+  "task": "AnimationOrchestrator",
+  "version": "1.0.0",
+  "description": "Manages all animations and transitions for Spa Nest website",
+  
+  "styles": {
+    "keyframes": [
+      {
+        "name": "fadeIn",
+        "frames": "0% { opacity: 0; } 100% { opacity: 1; }"
+      },
+      {
+        "name": "slideInUp",
+        "frames": "0% { opacity: 0; transform: translateY(40px); } 100% { opacity: 1; transform: translateY(0); }"
+      },
+      {
+        "name": "slideInDown",
+        "frames": "0% { opacity: 0; transform: translateY(-40px); } 100% { opacity: 1; transform: translateY(0); }"
+      },
+      {
+        "name": "slideInLeft",
+        "frames": "0% { opacity: 0; transform: translateX(-60px); } 100% { opacity: 1; transform: translateX(0); }"
+      },
+      {
+        "name": "slideInRight",
+        "frames": "0% { opacity: 0; transform: translateX(60px); } 100% { opacity: 1; transform: translateX(0); }"
+      },
+      {
+        "name": "zoomIn",
+        "frames": "0% { opacity: 0; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1); }"
+      },
+      {
+        "name": "bounceIn",
+        "frames": "0% { opacity: 0; transform: scale(0.3); } 50% { opacity: 1; transform: scale(1.05); } 100% { opacity: 1; transform: scale(1); }"
+      },
+      {
+        "name": "rotateIn",
+        "frames": "0% { opacity: 0; transform: rotate(-10deg) scale(0.9); } 100% { opacity: 1; transform: rotate(0) scale(1); }"
+      },
+      {
+        "name": "fadeInUp",
+        "frames": "0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); }"
+      },
+      {
+        "name": "pulse",
+        "frames": "0%, 100% { opacity: 1; } 50% { opacity: 0.6; }"
+      },
+      {
+        "name": "float",
+        "frames": "0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); }"
+      },
+      {
+        "name": "shimmer",
+        "frames": "0% { backgroundPosition: -1000px 0; } 100% { backgroundPosition: 1000px 0; }"
+      }
+    ]
+  },
+
+  "animations": {
+    "card": {
+      "selector": ".service-card.reveal",
+      "animation": "fadeInUp",
+      "duration": "0.6s",
+      "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      "stagger": "0.1s",
+      "on": "scroll",
+      "threshold": "0.1"
+    },
+    "heroTitle": {
+      "selector": ".hero-title.fade-in-up",
+      "animation": "slideInDown",
+      "duration": "0.8s",
+      "easing": "ease-out",
+      "delay": "0.2s",
+      "on": "load"
+    },
+    "heroText": {
+      "selector": ".hero-subtitle.fade-in-up",
+      "animation": "fadeInUp",
+      "duration": "0.8s",
+      "easing": "ease-out",
+      "delay": "0.4s",
+      "on": "load"
+    },
+    "heroButton": {
+      "selector": ".hero-actions.fade-in-up",
+      "animation": "bounceIn",
+      "duration": "0.7s",
+      "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      "delay": "0.6s",
+      "on": "load"
+    },
+    "galleryItem": {
+      "selector": ".gallery-item.reveal",
+      "animation": "zoomIn",
+      "duration": "0.6s",
+      "easing": "ease-out",
+      "stagger": "0.08s",
+      "on": "scroll",
+      "threshold": "0.15"
+    },
+    "testimonialCard": {
+      "selector": ".testi-card",
+      "animation": "slideInLeft",
+      "duration": "0.7s",
+      "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      "on": "carousel-move"
+    },
+    "floatingButton": {
+      "selector": ".floating-button",
+      "animation": "float",
+      "duration": "3s",
+      "easing": "ease-in-out",
+      "infinite": true,
+      "on": "after-delay",
+      "delay": "0.5s"
+    }
+  },
+
+  "hover-effects": {
+    "cardHover": {
+      "target": ".service-card",
+      "on-hover": {
+        "duration": "0.4s",
+        "transform": "translateY(-8px)",
+        "boxShadow": "0 20px 50px rgba(0,0,0,0.2)"
+      },
+      "on-leave": {
+        "duration": "0.3s",
+        "transform": "translateY(0)",
+        "boxShadow": "0 10px 30px rgba(0,0,0,0.1)"
+      }
+    },
+    "glassCardHover": {
+      "target": ".glass-card",
+      "on-hover": {
+        "duration": "0.3s",
+        "background": "rgba(255, 255, 255, 0.15)",
+        "transform": "translateY(-4px)",
+        "boxShadow": "0 12px 48px rgba(0,0,0,0.15)"
+      }
+    },
+    "buttonHover": {
+      "target": ".service-cta-link, .cta-button, .glass-button",
+      "on-hover": {
+        "duration": "0.3s",
+        "transform": "scale(1.05)"
+      }
+    },
+    "imageHover": {
+      "target": ".service-img, .gallery-item img",
+      "on-hover": {
+        "duration": "0.5s",
+        "transform": "scale(1.1)"
+      }
+    }
+  },
+
+  "scroll-triggers": {
+    "fadeOnScroll": {
+      "trigger": "scroll",
+      "action": "fade",
+      "elements": ".reveal",
+      "threshold": "0.1"
+    },
+    "parallax": {
+      "trigger": "scroll",
+      "action": "parallax",
+      "elements": ".hero-bg, .section-bg",
+      "speed": "0.5"
+    },
+    "countUp": {
+      "trigger": "scroll",
+      "action": "count",
+      "elements": ".stat-number",
+      "from": 0,
+      "threshold": "0.3"
+    }
+  },
+
+  "sequences": {
+    "pageLoadSequence": [
+      {
+        "step": 1,
+        "animation": "heroTitle",
+        "delay": "0s"
+      },
+      {
+        "step": 2,
+        "animation": "heroText",
+        "delay": "0.2s"
+      },
+      {
+        "step": 3,
+        "animation": "heroButton",
+        "delay": "0.4s"
+      }
+    ],
+    "cardRevealSequence": [
+      {
+        "animation": "card",
+        "stagger": "0.1s"
+      }
+    ]
+  },
+
+  "performance": {
+    "gpu-accelerated": true,
+    "will-change": ["transform", "opacity"],
+    "reduce-motion": "respect",
+    "mobile-optimization": true
+  },
+
+  "accessibility": {
+    "respectPrefersReducedMotion": true,
+    "fallback": {
+      "duration": "0s",
+      "easing": "linear"
+    }
+  }
+}

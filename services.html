@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore all 18 premium spa treatments at Spa Nest Vasai – Thai Massage, Swedish Massage, Aromatherapy, Hot Stone, Couples Massage, Jacuzzi Baths & more in Vasai West." />
+  <title>All Services – Spa Nest Vasai | 18 Premium Treatments</title>
+  <link rel="icon" type="image/jpeg" href="Logo.jpg" />
+  <link rel="shortcut icon" type="image/jpeg" href="Logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ============================
+       SERVICES PAGE — BASE
+       ============================ */
+    body { background: var(--cream); }
+
+    /* ============================
+       NAVBAR (solid, always)
+       ============================ */
+    .services-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(250,247,242,0.97);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 14px 0;
+      box-shadow: 0 2px 24px rgba(107,76,53,0.1);
+    }
+    .services-nav .nav-inner { max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+    .services-nav .nav-logo { display: flex; align-items: center; gap: 8px; font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; color: var(--brown-dark); }
+    .services-nav .logo-text em { font-style: italic; color: var(--tan-dark); }
+    .services-nav .nav-links { display: flex; align-items: center; gap: 28px; }
+    .services-nav .nav-links a { font-size: 0.9rem; font-weight: 500; color: var(--text-mid); transition: color 0.2s; }
+    .services-nav .nav-links a:hover { color: var(--brown); }
+    .services-nav .nav-cta { padding: 10px 22px; background: var(--brown); border-radius: 50px; color: #fff !important; font-size: 0.88rem; font-weight: 600; letter-spacing: 0.5px; transition: 0.3s; }
+    .services-nav .nav-cta:hover { background: var(--brown-dark); transform: translateY(-1px); }
+    .services-hamburger { display: none; flex-direction: column; gap: 5px; padding: 4px; cursor: pointer; border: none; background: none; }
+    .services-hamburger span { display: block; width: 24px; height: 2px; background: var(--brown); border-radius: 2px; transition: 0.2s; }
+
+    /* ============================
+       HERO STRIP
+       ============================ */
+    .sp-hero {
+      position: relative;
+      height: 380px;
+      margin-top: 0;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      padding-bottom: 56px;
+    }
+    .sp-hero-bg {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+    .sp-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(20,10,3,0.78) 0%, rgba(20,10,3,0.5) 100%);
+    }
+    .sp-hero-content {
+      position: relative; z-index: 2;
+      max-width: 1240px; margin: 0 auto;
+      padding: 0 24px; width: 100%;
+      padding-top: 90px;
+    }
+    .breadcrumb {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.8rem; color: rgba(255,255,255,0.55);
+      margin-bottom: 18px;
+    }
+    .breadcrumb a { color: var(--gold-light); transition: 0.2s; }
+    .breadcrumb a:hover { color: #fff; }
+    .sp-hero-content h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-weight: 700; color: #fff;
+      line-height: 1.15; margin-bottom: 12px;
+    }
+    .sp-hero-content h1 em { font-style: italic; color: var(--gold-light); }
+    .sp-hero-content p { font-size: 1rem; color: rgba(255,255,255,0.75); max-width: 500px; line-height: 1.7; }
+
+    /* ============================
+       DETAIL VIEW  (full-screen)
+       ============================ */
+    .detail-view {
+      display: none;
+      background: var(--cream);
+      animation: dvFadeIn 0.45s ease forwards;
+    }
+    .detail-view.active { display: block; }
+
+    @keyframes dvFadeIn {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* back bar */
+    .detail-back-bar {
+      background: var(--cream);
+      padding: 20px 0;
+      border-bottom: 1px solid var(--beige);
+    }
+    .detail-back-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.88rem; font-weight: 600; color: var(--tan-dark);
+      cursor: pointer; border: none; background: none;
+      font-family: var(--font-sans);
+      transition: gap 0.2s, color 0.2s;
+      padding: 0;
+    }
+    .detail-back-btn:hover { color: var(--brown); gap: 4px; }
+    .detail-back-btn svg { flex-shrink: 0; }
+
+    /* hero */
+    .detail-hero {
+      position: relative;
+      height: 460px;
+      overflow: hidden;
+    }
+    .detail-hero img {
+      width: 100%; height: 100%; object-fit: cover;
+      object-position: center;
+    }
+    .detail-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(20,10,3,0.75) 0%, rgba(20,10,3,0.12) 60%);
+    }
+    .detail-hero-badge {
+      position: absolute; top: 28px; left: 28px;
+      padding: 6px 18px;
+      background: rgba(201,169,110,0.92);
+      backdrop-filter: blur(8px);
+      border-radius: 50px;
+      font-size: 0.72rem; font-weight: 700;
+      color: #fff; letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .detail-hero-title-block {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 32px 48px;
+    }
+    .detail-hero-title-block h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700; color: #fff;
+      line-height: 1.15; margin-bottom: 8px;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+    .detail-hero-title-block .detail-tag-line {
+      font-size: 1rem; color: rgba(255,255,255,0.75); line-height: 1.6;
+    }
+
+    /* body */
+    .detail-body {
+      background: #fff;
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      margin-top: -32px;
+      position: relative; z-index: 2;
+      padding: 48px;
+      box-shadow: 0 -8px 40px rgba(0,0,0,0.08);
+    }
+    .detail-body-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 56px;
+      align-items: start;
+    }
+    .detail-description h3 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem; font-weight: 600;
+      color: var(--text-dark); margin-bottom: 16px;
+    }
+    .detail-description p {
+      font-size: 0.97rem; color: var(--text-mid);
+      line-height: 1.8; margin-bottom: 16px;
+    }
+    .detail-benefits-title {
+      font-family: var(--font-serif);
+      font-size: 1.1rem; font-weight: 600;
+      color: var(--text-dark); margin: 28px 0 14px;
+    }
+    .detail-benefits {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .detail-benefits li {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 0.92rem; color: var(--text-mid); line-height: 1.6;
+    }
+    .detail-benefits li::before {
+      content: '✦';
+      color: var(--gold);
+      font-size: 0.65rem;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    /* sidebar booking card */
+    .detail-sidebar {}
+    .detail-book-card {
+      background: var(--cream);
+      border: 1px solid var(--beige);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      position: sticky;
+      top: 100px;
+    }
+    .detail-book-card h4 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem; font-weight: 600;
+      color: var(--text-dark); margin-bottom: 20px;
+    }
+    .detail-meta-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--beige);
+    }
+    .detail-meta-row:last-of-type { border-bottom: none; margin-bottom: 20px; }
+    .detail-meta-icon { font-size: 1.3rem; width: 28px; text-align: center; flex-shrink: 0; }
+    .detail-meta-label { font-size: 0.75rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; }
+    .detail-meta-val { font-size: 0.95rem; font-weight: 600; color: var(--text-dark); margin-top: 2px; }
+    .detail-offer-pill {
+      background: #fef9ef;
+      border: 1px solid #f0d68a;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      color: var(--tan-dark);
+      margin-bottom: 20px;
+      text-align: center;
+      font-weight: 500;
+    }
+    .detail-offer-pill strong { color: var(--brown); }
+    .detail-book-wa {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%;
+      padding: 15px 24px;
+      background: var(--whatsapp);
+      color: #fff;
+      border-radius: 50px;
+      font-size: 0.95rem; font-weight: 700;
+      letter-spacing: 0.3px;
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: 0 6px 24px rgba(37,211,102,0.35);
+      margin-bottom: 12px;
+    }
+    .detail-book-wa:hover { background: var(--whatsapp-dark); transform: translateY(-2px); box-shadow: 0 10px 32px rgba(37,211,102,0.5); }
+    .detail-book-call {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%;
+      padding: 14px 24px;
+      background: transparent;
+      color: var(--brown);
+      border: 2px solid var(--tan);
+      border-radius: 50px;
+      font-size: 0.92rem; font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .detail-book-call:hover { background: var(--brown); color: #fff; border-color: var(--brown); transform: translateY(-2px); }
+
+    /* ============================
+       OTHER SERVICES (below detail)
+       ============================ */
+    .other-svcs-section {
+      background: var(--cream-2);
+      padding: 72px 0 100px;
+    }
+    .other-svcs-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .other-svcs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 22px;
+    }
+    .other-svc-card {
+      background: #fff;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--cream-2);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .other-svc-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: transparent; }
+    .other-svc-img {
+      height: 160px; overflow: hidden; position: relative;
+    }
+    .other-svc-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .other-svc-card:hover .other-svc-img img { transform: scale(1.07); }
+    .other-svc-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(20,10,3,0.35), transparent);
+    }
+    .other-svc-body { padding: 16px 18px 18px; }
+    .other-svc-body h4 {
+      font-family: var(--font-serif);
+      font-size: 1rem; font-weight: 600;
+      color: var(--text-dark); margin-bottom: 5px;
+    }
+    .other-svc-body p {
+      font-size: 0.8rem; color: var(--text-light); line-height: 1.55;
+      margin-bottom: 10px;
+    }
+    .other-svc-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      background: var(--cream-2);
+      border-radius: 20px;
+      font-size: 0.7rem; font-weight: 600;
+      color: var(--tan-dark); letter-spacing: 0.5px;
+    }
+
+    /* ============================
+       ALL SERVICES GRID (default view)
+       ============================ */
+    .all-svcs-section {
+      padding: 72px 0 100px;
+      background: var(--cream);
+    }
+    .all-svcs-header { text-align: center; margin-bottom: 52px; }
+    .all-svcs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 28px;
+    }
+    .svc-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--cream-2);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .svc-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: transparent; }
+    .svc-card-img {
+      height: 220px; overflow: hidden; position: relative;
+    }
+    .svc-card-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .svc-card:hover .svc-card-img img { transform: scale(1.08); }
+    .svc-card-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(20,10,3,0.5), transparent 65%);
+    }
+    .svc-card-tag {
+      position: absolute; top: 14px; left: 14px;
+      padding: 4px 14px;
+      background: rgba(201,169,110,0.9);
+      backdrop-filter: blur(6px);
+      border-radius: 50px;
+      font-size: 0.68rem; font-weight: 700; color: #fff;
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+    .svc-card-body { padding: 20px 22px 22px; }
+    .svc-card-body h3 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem; font-weight: 600;
+      color: var(--text-dark); margin-bottom: 8px; line-height: 1.3;
+    }
+    .svc-card-body p {
+      font-size: 0.85rem; color: var(--text-light); line-height: 1.65; margin-bottom: 16px;
+    }
+    .svc-card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 14px; border-top: 1px solid var(--cream-2);
+    }
+    .svc-card-dur { font-size: 0.78rem; color: var(--text-light); }
+    .svc-card-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--tan-dark);
+      transition: gap 0.2s, color 0.2s;
+    }
+    .svc-card:hover .svc-card-btn { color: var(--brown); gap: 10px; }
+
+    /* ============================
+       FOOTER CTA
+       ============================ */
+    .sp-cta {
+      background: var(--brown-dark);
+      padding: 64px 0;
+      text-align: center;
+    }
+    .sp-cta h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      color: #fff; margin-bottom: 10px;
+    }
+    .sp-cta h2 em { color: var(--gold-light); font-style: italic; }
+    .sp-cta p { color: rgba(255,255,255,0.68); font-size: 1rem; margin-bottom: 32px; }
+    .sp-cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* ============================
+       FOOTER
+       ============================ */
+    .sp-footer { background: var(--brown-dark); border-top: 1px solid rgba(255,255,255,0.08); }
+
+    /* ============================
+       RESPONSIVE
+       ============================ */
+    @media (max-width: 1024px) {
+      .detail-body-grid { grid-template-columns: 1fr; gap: 36px; }
+      .detail-book-card { position: static; }
+    }
+    @media (max-width: 768px) {
+      .detail-hero { height: 320px; }
+      .detail-hero-title-block { padding: 24px 24px; }
+      .detail-body { padding: 28px 20px 36px; }
+      .sp-hero { height: 300px; }
+      .services-nav .nav-links { display: none; }
+      .services-hamburger { display: flex; }
+      .services-nav .nav-links.mobile-open {
+        display: flex; flex-direction: column;
+        position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+        background: var(--cream); z-index: 998;
+        align-items: center; justify-content: center; gap: 28px;
+      }
+      .services-nav .nav-links.mobile-open a { color: var(--text-dark); font-size: 1.2rem; }
+      .all-svcs-grid { grid-template-columns: 1fr; }
+      .other-svcs-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+    }
+    @media (max-width: 480px) {
+      .other-svcs-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======= NAVBAR ======= -->
+  <nav class="services-nav" id="svcNav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon" style="color:var(--gold);font-size:1.1rem;">✦</span>
+        <span class="logo-text">Spa <em>Nest</em></span>
+      </a>
+      <ul class="nav-links" id="svcNavLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#why-us">Why Us</a></li>
+        <li><a href="index.html#offers">Offers</a></li>
+        <li><a href="index.html#testimonials">Reviews</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <a href="https://wa.me/917039039877?text=Hi%20Spa%20Nest!%20I%20want%20to%20book%20a%20spa%20session." class="nav-cta" target="_blank">Book Now</a>
+      <button class="services-hamburger" id="svcHamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======= HERO STRIP ======= -->
+  <div class="sp-hero" id="spHero" style="padding-top:62px;">
+    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1920&q=80&auto=format&fit=crop" alt="Luxury Spa" class="sp-hero-bg" />
+    <div class="sp-hero-overlay"></div>
+    <div class="sp-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <span id="heroBreadcrumb">All Services</span>
+      </div>
+      <h1 id="heroTitle">Our <em>Complete</em> Treatment Menu</h1>
+      <p id="heroSubtitle">18 premium spa treatments crafted to restore, rejuvenate & reconnect your body and mind.</p>
+    </div>
+  </div>
+
+  <!-- ======= ALL SERVICES — DEFAULT VIEW ======= -->
+  <section class="all-svcs-section" id="allSvcsSection">
+    <div class="container">
+      <div class="all-svcs-header">
+        <p class="section-eyebrow">Our Treatments</p>
+        <h2 class="section-title">All <em>18 Services</em></h2>
+        <p class="section-subtitle" style="margin:0 auto;">Tap any treatment to see full details, benefits, and book your session.</p>
+      </div>
+      <div class="all-svcs-grid" id="allSvcsGrid">
+        <!-- rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= DETAIL VIEW ======= -->
+  <div class="detail-view" id="detailView">
+
+    <!-- Back bar -->
+    <div class="detail-back-bar">
+      <div class="container">
+        <button class="detail-back-btn" id="detailBackBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          Back to All Services
+        </button>
+      </div>
+    </div>
+
+    <!-- Service hero image -->
+    <div class="detail-hero">
+      <img id="detailHeroImg" src="" alt="" />
+      <div class="detail-hero-overlay"></div>
+      <div class="detail-hero-badge" id="detailHeroBadge">Signature</div>
+      <div class="detail-hero-title-block">
+        <h2 id="detailHeroTitle">Thai Massage</h2>
+        <p class="detail-tag-line" id="detailHeroTagline">Ancient healing that rejuvenates your entire body.</p>
+      </div>
+    </div>
+
+    <!-- Detail body -->
+    <div class="detail-body">
+      <div class="container">
+        <div class="detail-body-grid">
+
+          <!-- Left: description & benefits -->
+          <div class="detail-description">
+            <h3>About This Treatment</h3>
+            <p id="detailFullDesc1"></p>
+            <p id="detailFullDesc2"></p>
+            <p class="detail-benefits-title">Key Benefits</p>
+            <ul class="detail-benefits" id="detailBenefitsList"></ul>
+          </div>
+
+          <!-- Right: booking card -->
+          <div class="detail-sidebar">
+            <div class="detail-book-card">
+              <h4>Book This Treatment</h4>
+              <div class="detail-meta-row">
+                <div class="detail-meta-icon">⏱</div>
+                <div>
+                  <div class="detail-meta-label">Duration</div>
+                  <div class="detail-meta-val" id="detailDuration">60 – 90 min</div>
+                </div>
+              </div>
+              <div class="detail-meta-row">
+                <div class="detail-meta-icon">✨</div>
+                <div>
+                  <div class="detail-meta-label">Category</div>
+                  <div class="detail-meta-val" id="detailCategory">Signature</div>
+                </div>
+              </div>
+              <div class="detail-meta-row">
+                <div class="detail-meta-icon">📍</div>
+                <div>
+                  <div class="detail-meta-label">Location</div>
+                  <div class="detail-meta-val">Spa Nest, Vasai West</div>
+                </div>
+              </div>
+              <div class="detail-offer-pill">🎉 Get <strong>20% OFF</strong> on your first booking!</div>
+              <a id="detailBookWA" href="#" target="_blank" class="detail-book-wa">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Book on WhatsApp
+              </a>
+              <a href="tel:+917039039877" class="detail-book-call">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.09-1.09a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+                Call Now: +91 70390 39877
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Other services below -->
+    <section class="other-svcs-section">
+      <div class="container">
+        <div class="other-svcs-header">
+          <p class="section-eyebrow">Explore More</p>
+          <h2 class="section-title">Other <em>Treatments</em></h2>
+          <p class="section-subtitle" style="margin:0 auto;">Browse our full menu and discover your next favourite therapy.</p>
+        </div>
+        <div class="other-svcs-grid" id="otherSvcsGrid">
+          <!-- rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /detail-view -->
+
+  <!-- ======= FOOTER CTA ======= -->
+  <section class="sp-cta">
+    <div class="container">
+      <h2>Ready to <em>Book Your Session?</em></h2>
+      <p>Reach us on WhatsApp for pricing, availability & custom packages.</p>
+      <div class="sp-cta-btns">
+        <a href="https://wa.me/917039039877?text=Hi%20Spa%20Nest!%20I%20want%20to%20book%20a%20session." target="_blank" class="btn btn-whatsapp btn-lg">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Book on WhatsApp
+        </a>
+        <a href="tel:+917039039877" class="btn btn-call btn-lg">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.09-1.09a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          Call Now
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FOOTER ======= -->
+  <footer class="footer sp-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="color:#fff;margin-bottom:14px;display:inline-flex;">
+            <span class="logo-icon" style="color:var(--gold-light);">✦</span>
+            <span class="logo-text">Spa <em style="color:var(--gold-light);">Nest</em></span>
+          </a>
+          <p style="font-size:.88rem;color:rgba(255,255,255,0.6);line-height:1.7;max-width:260px;margin-bottom:18px;">Your sanctuary for relaxation and renewal in the heart of Vasai West.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">All Services</a></li>
+            <li><a href="index.html#why-us">Why Choose Us</a></li>
+            <li><a href="index.html#offers">Special Offers</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+917039039877">+91 70390 39877</a></li>
+            <li><a href="https://wa.me/917039039877" target="_blank">WhatsApp Us</a></li>
+            <li><a style="cursor:default;">Shop No 5,6,7 First Floor,<br>Unity Mall, Vasai West</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Spa Nest Vasai. All rights reserved. | Crafted with ♥ for your wellness.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======= FLOATING WHATSAPP ======= -->
+  <div class="float-whatsapp" id="floatWhatsapp">
+    <a href="https://wa.me/917039039877?text=Hi%20Spa%20Nest!%20I%20want%20to%20book%20a%20session." target="_blank" aria-label="WhatsApp Spa Nest">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      <span class="float-label">WhatsApp</span>
+    </a>
+  </div>
+
+<script>
+/* ==================================================
+   SERVICES DATA — all 18 with local images
+   ================================================== */
+const services = [
+  {
+    id: 0,
+    name: "Thai Massage",
+    tagline: "Ancient stretching & pressure work that restores energy flow.",
+    tag: "Signature",
+    img: "New folder/Thai-massage.jpg",
+    duration: "60 – 90 min",
+    shortDesc: "Ancient healing technique using yoga-like stretching and acupressure.",
+    fullDesc1: "Thai Massage is a traditional healing system combining acupressure, Indian Ayurvedic principles, and assisted yoga postures. The therapist guides you through a series of stretches while applying rhythmic pressure along the body's energy lines, known as 'Sen'. This restores the natural flow of energy through the body.",
+    fullDesc2: "Unlike oil massages, Thai massage is performed fully clothed on a padded mat. It is deeply invigorating yet profoundly relaxing — improving flexibility, relieving chronic tension, and leaving you feeling lighter and more balanced.",
+    benefits: ["Improves flexibility and joint mobility", "Relieves chronic muscle tension and pain", "Increases energy and circulation", "Reduces stress hormones in the body", "Enhances mental clarity and focus"]
+  },
+  {
+    id: 1,
+    name: "Swedish Massage",
+    tagline: "Classic relaxation with long, gliding strokes and gentle kneading.",
+    tag: "Popular",
+    img: "New folder/Swedish-Massage-Stress-Relief-Through-Massage.webp",
+    duration: "60 – 90 min",
+    shortDesc: "Classic full-body relaxation massage that eases tension and calms the mind.",
+    fullDesc1: "Swedish Massage is the foundation of modern Western massage therapy. Using long gliding strokes (effleurage), kneading (petrissage), and gentle tapping (tapotement), our therapists work with your muscles to release surface tension and deeply relax the entire body.",
+    fullDesc2: "This treatment is perfect for first-time spa visitors or anyone seeking a gentle, stress-relieving session. The warm oil and rhythmic movements activate the parasympathetic nervous system, lowering cortisol and promoting a state of deep calm that lasts hours after the session.",
+    benefits: ["Reduces stress and anxiety significantly", "Improves blood and lymph circulation", "Promotes deeper, better sleep", "Relieves muscle tightness and knots", "Boosts overall sense of wellbeing"]
+  },
+  {
+    id: 2,
+    name: "Body Massage",
+    tagline: "Full-body therapeutic massage tailored to your comfort and needs.",
+    tag: "Classic",
+    img: "New folder/body massage.jpeg",
+    duration: "60 – 90 min",
+    shortDesc: "A full-body therapeutic massage customised to your pressure preference.",
+    fullDesc1: "Our Classic Body Massage is a comprehensive full-body treatment that combines the best elements of multiple massage techniques. Your therapist will work from head to toe, targeting areas of tension and adapting pressure to your comfort level — from light and relaxing to firm and deep.",
+    fullDesc2: "Using premium warm aromatic oils, this massage improves circulation, reduces inflammation, and promotes complete muscular relaxation. It is an ideal choice for anyone new to massage or those who simply want an all-over feel-good treatment.",
+    benefits: ["Total body muscle relaxation", "Improved blood circulation", "Relieves fatigue and body aches", "Nourishes skin with warm oils", "Suitable for all ages and body types"]
+  },
+  {
+    id: 3,
+    name: "Aromatherapy Massage",
+    tagline: "Essential oil-infused therapy that uplifts your senses and calms the mind.",
+    tag: "Popular",
+    img: "New folder/aromatherpay-massage.png",
+    duration: "60 – 90 min",
+    shortDesc: "Essential oil-infused massage to uplift senses and soothe the mind.",
+    fullDesc1: "Aromatherapy Massage combines the therapeutic touch of Swedish massage with the healing power of pure essential oils. Each oil is carefully selected for its specific properties — lavender for calm, eucalyptus for clarity, rose for emotional balance, or peppermint for invigoration.",
+    fullDesc2: "As the oils are absorbed through the skin and inhaled, they interact with the limbic system — the brain's emotional centre — creating powerful mood-enhancing effects. The result is a deeply nourishing experience that heals both body and mind simultaneously.",
+    benefits: ["Deep emotional stress relief", "Uplift mood and mental clarity", "Nourishes and softens skin", "Reduces anxiety and nervous tension", "Promotes hormonal balance and calm"]
+  },
+  {
+    id: 4,
+    name: "Deep Tissue Massage",
+    tagline: "Targets deep muscle layers to release chronic tension and knots.",
+    tag: "Therapeutic",
+    img: "New folder/deep tissue massagee.png",
+    duration: "60 – 90 min",
+    shortDesc: "Targets deep muscle layers to release chronic tension and stubborn knots.",
+    fullDesc1: "Deep Tissue Massage uses firm pressure and slow strokes to reach the deeper layers of muscle and connective tissue (fascia). It is specifically designed to address chronic muscle pain, postural problems, and stubborn knots that form from repetitive movement, stress, or injury.",
+    fullDesc2: "Our therapists use their thumbs, fingers, forearms, and elbows to work methodically through layers of tissue. While this massage can feel intense in spots, most clients experience significant relief within 24–48 hours, with lasting improvements after regular sessions.",
+    benefits: ["Releases chronic muscle knots and adhesions", "Reduces chronic back and neck pain", "Improves posture and movement range", "Breaks down scar tissue", "Suitable for sports recovery and office fatigue"]
+  },
+  {
+    id: 5,
+    name: "Balinese Massage",
+    tagline: "Indonesian technique combining acupressure, reflexology & aromatic oils.",
+    tag: "Exotic",
+    img: "New folder/balinese massage.webp",
+    duration: "60 – 90 min",
+    shortDesc: "Deep Balinese technique combining acupressure, reflexology & oils.",
+    fullDesc1: "Originating in the Indonesian island of Bali, this traditional therapy blends acupressure, reflexology, gentle stretching, and aromatherapy into one beautifully balanced experience. The treatment begins with a full-body relaxation phase before the therapist works deeper into specific pressure points.",
+    fullDesc2: "The Balinese massage restores the flow of energy, blood, and oxygen through the body while easing joint pain and muscle tension. The use of warm coconut or almond oil infused with frangipani or ylang-ylang creates an unmistakably tropical, exotic sensory journey.",
+    benefits: ["Stimulates lymphatic drainage", "Relieves muscle aches and soreness", "Restores energy flow and vitality", "Deeply calms the nervous system", "Improves skin hydration and glow"]
+  },
+  {
+    id: 6,
+    name: "Four Hand Massage",
+    tagline: "Two therapists, one synchronised ultimate relaxation experience.",
+    tag: "Luxury",
+    img: "New folder/four hand massage.jpg",
+    duration: "60 – 90 min",
+    shortDesc: "Two therapists working in perfect synchrony for pure relaxation.",
+    fullDesc1: "The Four Hand Massage is the ultimate luxury spa experience. Two skilled therapists work on your body in complete synchrony, using mirrored movements and coordinated pressure to create a state of deep sensory overload — in the most blissful way possible.",
+    fullDesc2: "Because both sides of the body receive simultaneous attention, the brain cannot focus on both at once, so it naturally surrenders to relaxation. The result is a profoundly meditative state that is practically impossible to achieve with a single-therapist massage.",
+    benefits: ["Achieves the deepest level of relaxation", "Works twice the area in the same time", "Puts the brain into a meditative state", "Reduces cortisol levels dramatically", "A truly once-in-a-lifetime sensory experience"]
+  },
+  {
+    id: 7,
+    name: "Couples Massage",
+    tagline: "Rejuvenate together in a private room — perfect for special occasions.",
+    tag: "Romantic",
+    img: "New folder/Couples massage.webp",
+    duration: "60 – 90 min",
+    shortDesc: "Rejuvenate together in a private room with personalised treatments.",
+    fullDesc1: "Our Couples Massage is designed for two people to experience the benefits of a professional spa treatment simultaneously, side by side in our elegantly decorated private suite. Each person receives a fully personalised massage from their own dedicated therapist.",
+    fullDesc2: "Perfect for anniversaries, birthdays, date nights, or simply showing your partner you care, this experience creates a shared memory of total relaxation, intimacy, and indulgence. The private room can be prepared with special touches — ask us about our romantic add-ons.",
+    benefits: ["Private, beautifully decorated suite", "Two therapists simultaneously", "Personalised pressure for each person", "Perfect for anniversaries and date nights", "Creates a deeply shared bonding experience"]
+  },
+  {
+    id: 8,
+    name: "Hot Stone Massage",
+    tagline: "Smooth heated basalt stones melt away deep muscle tension.",
+    tag: "Premium",
+    img: "New folder/hot-stone-massage.jpg",
+    duration: "75 – 90 min",
+    shortDesc: "Smooth heated basalt stones that melt away muscle tension and stress.",
+    fullDesc1: "In Hot Stone Massage, smooth volcanic basalt stones are heated to the perfect therapeutic temperature and used in two ways: placed on key energy points along the body to penetrate deep heat into the muscles, and used by the therapist as an extension of their hands to massage with.",
+    fullDesc2: "The heat from the stones allows the therapist to access deeper muscle layers without the discomfort sometimes associated with deep tissue work. The warmth expands blood vessels, enhancing circulation, while the weight of the stones grounds the body and quiets the nervous system.",
+    benefits: ["Deep muscle tension relief without pain", "Improves blood and lymph circulation", "Calms the nervous system profoundly", "Relieves arthritis and joint stiffness", "Induces a deep meditative relaxation"]
+  },
+  {
+    id: 9,
+    name: "Lomi Lomi Massage",
+    tagline: "Hawaiian flowing strokes mimicking ocean waves for deep release.",
+    tag: "Exotic",
+    img: "New folder/lomi lomi massage.png",
+    duration: "60 – 90 min",
+    shortDesc: "Hawaiian flowing massage mimicking ocean waves for deep release.",
+    fullDesc1: "Lomi Lomi — meaning 'rub rub' in Hawaiian — is a traditional healing massage rooted in the belief that harmony between mind, body, and spirit is essential for health. The therapist uses long, flowing strokes made with the forearms and hands, simulating the rhythmic motion of ocean waves.",
+    fullDesc2: "Unlike conventional massages that work one body part at a time, Lomi Lomi often works on both sides of the body simultaneously with fluid crossover strokes. This creates a holistic and transcendent experience that dissolves physical and emotional tension at the same time.",
+    benefits: ["Releases deep physical and emotional tension", "Creates a profoundly fluid, meditative state", "Works entire body in flowing continuity", "Improves skin circulation and elasticity", "Promotes a feeling of deep spiritual renewal"]
+  },
+  {
+    id: 10,
+    name: "Chocolate Massage",
+    tagline: "Cocoa-infused indulgence for silky, nourished skin.",
+    tag: "Indulgence",
+    img: "New folder/chocolate massage.jpg",
+    duration: "60 – 90 min",
+    shortDesc: "Indulge in a cocoa-infused massage for silky, nourished skin.",
+    fullDesc1: "The Chocolate Massage is a delightfully indulgent treatment that uses warm cocoa butter and chocolate-infused oils to deliver exceptional skin benefits alongside a deeply relaxing massage. Chocolate is rich in antioxidants, theobromine, and magnesium — all of which benefit the skin and body.",
+    fullDesc2: "The rich, intoxicating scent of warm chocolate has also been shown to trigger the release of serotonin and endorphins — the body's natural 'feel good' chemicals. The result is a mood-boosting, skin-nourishing, muscle-relaxing experience you will be talking about for weeks.",
+    benefits: ["Rich cocoa antioxidants nourish the skin", "Triggers release of feel-good chemicals", "Deep skin hydration and softness", "Reduces inflammation and puffiness", "Anti-ageing benefits from cocoa polyphenols"]
+  },
+  {
+    id: 11,
+    name: "Potli Massage",
+    tagline: "Herbal pouch therapy to soothe joints and revitalize the body.",
+    tag: "Ayurvedic",
+    img: "New folder/potli massage.jpg",
+    duration: "60 – 75 min",
+    shortDesc: "Herbal pouch therapy to soothe joints and revitalize the body.",
+    fullDesc1: "Potli Massage is a traditional Ayurvedic therapeutic treatment in which heated boluses (potlis) made of cloth and filled with medicinal herbs, rice, sand, or stones are used to massage and compress the body. The combination of heat and herbal medicinal properties produces powerful therapeutic results.",
+    fullDesc2: "The warm herbal pouches are pressed, stamped, and rubbed across the body in rhythmic motions, releasing herbal oils that penetrate deep into the skin and muscles. This treatment is particularly effective for joint pain, rheumatism, arthritis, and frozen shoulder.",
+    benefits: ["Relieves joint pain and stiffness", "Excellent for arthritis and rheumatism", "Improves circulation to affected areas", "Herbal oils penetrate skin deeply", "Reduces swelling and inflammation naturally"]
+  },
+  {
+    id: 12,
+    name: "Sports Massage",
+    tagline: "Performance-focused therapy to recover muscles and prevent injury.",
+    tag: "Active",
+    img: "New folder/sports massage.jpg",
+    duration: "60 – 90 min",
+    shortDesc: "Performance-focused therapy to recover muscles and prevent injury.",
+    fullDesc1: "Sports Massage is a specialised form of massage therapy focused on the needs of athletes and physically active individuals. Using a combination of deep tissue work, stretching, and targeted pressure techniques, it addresses muscles that have been stressed through exercise, training, or physical work.",
+    fullDesc2: "Whether you are preparing for an event, recovering after training, or dealing with a sports-related injury, this massage accelerates recovery, reduces muscle soreness (DOMS), increases flexibility, and helps prevent future injuries by keeping muscles healthy and pliable.",
+    benefits: ["Accelerates post-workout muscle recovery", "Reduces delayed onset muscle soreness", "Increases flexibility and range of motion", "Prevents future sports injuries", "Improves athletic performance over time"]
+  },
+  {
+    id: 13,
+    name: "Oil Massage",
+    tagline: "Traditional warm aromatic oil therapy for full body relief.",
+    tag: "Classic",
+    img: "New folder/oil massage.webp",
+    duration: "60 – 90 min",
+    shortDesc: "Traditional oil therapy with warm aromatic oils for full body relief.",
+    fullDesc1: "Our Traditional Oil Massage uses carefully selected warm aromatic oils applied with firm, flowing strokes across the entire body. The oil penetrates the skin to nourish tissues, lubricate joints, and create a deeply soothing effect that extends well beyond the session itself.",
+    fullDesc2: "This timeless treatment draws on the wisdom of Ayurveda and traditional Indian healing practices. The choice of oil — sesame, coconut, almond, or blended herbal oils — is tailored to your body type (dosha) and the specific benefits you are seeking, from deep relaxation to invigoration.",
+    benefits: ["Deeply nourishes skin and underlying tissues", "Lubricates and soothes stiff joints", "Improves circulation throughout the body", "Reduces fatigue and restores energy", "Calms the nervous system naturally"]
+  },
+  {
+    id: 14,
+    name: "French Aroma Massage",
+    tagline: "French-inspired aromatic therapy with premium European essential oils.",
+    tag: "Signature",
+    img: "New folder/French Aroma Massage.jpg",
+    duration: "60 – 90 min",
+    shortDesc: "French-inspired aromatic massage with premium European essential oils.",
+    fullDesc1: "Our French Aroma Massage is an elegant, European-inspired treatment that combines advanced Swedish massage techniques with a premium blend of French essential oils — including Provençal lavender, neroli, rose, and jasmine. These oils are known for their exceptional purity and therapeutic potency.",
+    fullDesc2: "The French aromatherapy tradition emphasises the precise, therapeutic use of botanical extracts to achieve specific wellbeing outcomes. Our therapists blend oils specific to your needs — whether that is deep relaxation, mood elevation, skin nourishment, or energy restoration.",
+    benefits: ["Premium European essential oil blend", "Advanced mood and stress modulation", "Deep skin nourishment and glow", "Promotes emotional balance and calm", "A uniquely sophisticated spa experience"]
+  },
+  {
+    id: 15,
+    name: "Bamboo Massage",
+    tagline: "Warm bamboo rods glide over muscles for deep heat and relief.",
+    tag: "Unique",
+    img: "New folder/bamboo massage.jpg",
+    duration: "60 – 90 min",
+    shortDesc: "Warm bamboo rods glide over muscles for deep heat and relief.",
+    fullDesc1: "Bamboo Massage uses smooth, heated bamboo canes of varying sizes as an extension of the therapist's hands. The bamboo is rolled, pressed, and kneaded across the muscles in long strokes and targeted compressions, delivering a unique combination of heat, depth, and breadth that hands alone cannot replicate.",
+    fullDesc2: "The heat retained in the bamboo penetrates deeper into musculature than conventional massage, making it especially effective for chronic tension in the back, shoulders, and legs. The natural properties of bamboo also make this treatment deeply grounding and calming for the mind.",
+    benefits: ["Deep heat penetrates further than hands alone", "Highly effective for back and shoulder tension", "Increases circulation in targeted areas", "Grounding and calming for the mind", "A deeply satisfying, unique sensory experience"]
+  },
+  {
+    id: 16,
+    name: "Jacuzzi Milk Bath",
+    tagline: "Soak in a warm milk-infused Jacuzzi for silky smooth skin.",
+    tag: "Luxurious",
+    img: "New folder/Jacuzzi milk bath.jpg",
+    duration: "45 – 60 min",
+    shortDesc: "Soak in a warm milk-infused Jacuzzi for silky smooth skin.",
+    fullDesc1: "Our Jacuzzi Milk Bath is a supremely indulgent soak in a warm, jet-powered bath infused with full-cream milk, essential oils, and nourishing botanicals. The lactic acid in milk is a natural gentle exfoliant and moisturiser, leaving skin incredibly soft, smooth, and radiant.",
+    fullDesc2: "As Cleopatra famously knew, milk baths are one of nature's greatest skin treatments. The warm water and the Jacuzzi jets also relax sore muscles and soothe joint tension while the milk and oils work their magic on your skin. This is pure, guilt-free indulgence.",
+    benefits: ["Milk lactic acid gently exfoliates skin", "Intense skin hydration and softening", "Jacuzzi jets relieve sore muscles", "Promotes complete mind and body relaxation", "Leaves skin visibly smoother and glowing"]
+  },
+  {
+    id: 17,
+    name: "Jacuzzi Honey Bath",
+    tagline: "Natural honey bath therapy to hydrate, heal and relax your body.",
+    tag: "Exclusive",
+    img: "New folder/Jacuzzi-Honey-Bath.png",
+    duration: "45 – 60 min",
+    shortDesc: "Natural honey bath therapy to hydrate, heal and relax your body.",
+    fullDesc1: "The Jacuzzi Honey Bath is an exclusive, deeply nourishing treatment in which raw natural honey is dissolved into a warm Jacuzzi bath alongside botanical oils and herbs. Honey is nature's most powerful humectant — it draws moisture into the skin and holds it there, creating lasting hydration.",
+    fullDesc2: "Honey also contains powerful antimicrobial and anti-inflammatory compounds that soothe irritated skin, reduce redness, and promote healing. Combined with the therapeutic warmth of the Jacuzzi jets, this treatment is a complete sensory and therapeutic experience unlike anything else.",
+    benefits: ["Raw honey deeply hydrates and nourishes skin", "Natural antimicrobial properties heal skin", "Reduces skin redness and irritation", "Jacuzzi jets ease muscle and joint tension", "Leaves skin extraordinarily soft and supple"]
+  }
+];
+
+/* ==================================================
+   STATE
+   ================================================== */
+let activeServiceId = null;
+
+/* ==================================================
+   RENDER ALL SERVICES GRID
+   ================================================== */
+function renderAllServices() {
+  const grid = document.getElementById('allSvcsGrid');
+  if (!grid) return;
+  grid.innerHTML = services.map(s => `
+    <div class="svc-card" onclick="openDetail(${s.id})" role="button" tabindex="0" aria-label="View ${s.name} details">
+      <div class="svc-card-img">
+        <img src="${s.img}" alt="${s.name}" loading="lazy"
+             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=70&auto=format&fit=crop';" />
+        <div class="svc-card-img-overlay"></div>
+        <div class="svc-card-tag">${s.tag}</div>
+      </div>
+      <div class="svc-card-body">
+        <h3>${s.name}</h3>
+        <p>${s.shortDesc}</p>
+        <div class="svc-card-footer">
+          <span class="svc-card-dur">⏱ ${s.duration}</span>
+          <span class="svc-card-btn">
+            View Details
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // keyboard support
+  grid.querySelectorAll('.svc-card').forEach((card, i) => {
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openDetail(i); });
+  });
+}
+
+/* ==================================================
+   RENDER OTHER SERVICES (in detail view)
+   ================================================== */
+function renderOtherServices(excludeId) {
+  const grid = document.getElementById('otherSvcsGrid');
+  if (!grid) return;
+  const others = services.filter(s => s.id !== excludeId);
+  grid.innerHTML = others.map(s => `
+    <div class="other-svc-card" onclick="openDetail(${s.id})" role="button" tabindex="0" aria-label="View ${s.name}">
+      <div class="other-svc-img">
+        <img src="${s.img}" alt="${s.name}" loading="lazy"
+             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=400&q=70&auto=format&fit=crop';" />
+        <div class="other-svc-overlay"></div>
+      </div>
+      <div class="other-svc-body">
+        <h4>${s.name}</h4>
+        <p>${s.shortDesc}</p>
+        <span class="other-svc-tag">${s.tag}</span>
+      </div>
+    </div>
+  `).join('');
+
+  grid.querySelectorAll('.other-svc-card').forEach(card => {
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const id = parseInt(card.getAttribute('onclick').match(/\d+/)[0]);
+        openDetail(id);
+      }
+    });
+  });
+}
+
+/* ==================================================
+   OPEN DETAIL VIEW
+   ================================================== */
+function openDetail(id) {
+  const s = services[id];
+  if (!s) return;
+  activeServiceId = id;
+
+  // Populate hero
+  document.getElementById('detailHeroImg').src = s.img;
+  document.getElementById('detailHeroImg').alt = s.name;
+  document.getElementById('detailHeroImg').onerror = function() {
+    this.onerror = null;
+    this.src = 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1200&q=80&auto=format&fit=crop';
+  };
+  document.getElementById('detailHeroBadge').textContent = s.tag;
+  document.getElementById('detailHeroTitle').textContent = s.name;
+  document.getElementById('detailHeroTagline').textContent = s.tagline;
+
+  // Populate description
+  document.getElementById('detailFullDesc1').textContent = s.fullDesc1;
+  document.getElementById('detailFullDesc2').textContent = s.fullDesc2;
+
+  // Benefits
+  const benefitsList = document.getElementById('detailBenefitsList');
+  benefitsList.innerHTML = s.benefits.map(b => `<li>${b}</li>`).join('');
+
+  // Sidebar
+  document.getElementById('detailDuration').textContent = s.duration;
+  document.getElementById('detailCategory').textContent = s.tag;
+  document.getElementById('detailBookWA').href =
+    `https://wa.me/917039039877?text=Hi%20Spa%20Nest!%20I%20want%20to%20book%20${encodeURIComponent(s.name)}.`;
+
+  // Breadcrumb & hero header
+  document.getElementById('heroBreadcrumb').textContent = s.name;
+  document.getElementById('heroTitle').innerHTML = `<em>${s.name}</em>`;
+  document.getElementById('heroSubtitle').textContent = s.tagline;
+
+  // Render other services
+  renderOtherServices(id);
+
+  // Show/hide sections
+  document.getElementById('allSvcsSection').style.display = 'none';
+  document.getElementById('detailView').classList.add('active');
+
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Update URL hash (for bookmarking)
+  history.pushState({ serviceId: id }, '', `#service-${id}`);
+}
+
+/* ==================================================
+   BACK TO ALL SERVICES
+   ================================================== */
+function closeDetail() {
+  activeServiceId = null;
+  document.getElementById('detailView').classList.remove('active');
+  document.getElementById('allSvcsSection').style.display = 'block';
+
+  // Reset hero
+  document.getElementById('heroBreadcrumb').textContent = 'All Services';
+  document.getElementById('heroTitle').innerHTML = 'Our <em>Complete</em> Treatment Menu';
+  document.getElementById('heroSubtitle').textContent = '18 premium spa treatments crafted to restore, rejuvenate & reconnect your body and mind.';
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  history.pushState({}, '', window.location.pathname);
+}
+
+document.getElementById('detailBackBtn').addEventListener('click', closeDetail);
+
+// Browser back button support
+window.addEventListener('popstate', e => {
+  if (e.state && e.state.serviceId !== undefined) {
+    openDetail(e.state.serviceId);
+  } else {
+    closeDetail();
+  }
+});
+
+/* ==================================================
+   HAMBURGER
+   ================================================== */
+document.getElementById('svcHamburger').addEventListener('click', function() {
+  const links = document.getElementById('svcNavLinks');
+  links.classList.toggle('mobile-open');
+});
+
+/* ==================================================
+   FLOATING BUTTON — HIDE NEAR FOOTER
+   ================================================== */
+window.addEventListener('scroll', () => {
+  const floatWa = document.getElementById('floatWhatsapp');
+  if (!floatWa) return;
+  const footer = document.querySelector('.footer');
+  if (footer) {
+    const ft = footer.getBoundingClientRect().top;
+    floatWa.style.opacity = ft < window.innerHeight + 100 ? '0' : '1';
+    floatWa.style.pointerEvents = ft < window.innerHeight + 100 ? 'none' : 'auto';
+  }
+});
+
+/* ==================================================
+   INIT
+   ================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  renderAllServices();
+
+  // Check if a hash is present on load (direct link)
+  const hash = window.location.hash;
+  if (hash && hash.startsWith('#service-')) {
+    const id = parseInt(hash.replace('#service-', ''));
+    if (!isNaN(id) && id >= 0 && id < services.length) {
+      openDetail(id);
+    }
+  }
+});
+</script>
+</body>
+</html>

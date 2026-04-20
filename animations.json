@@ -1,0 +1,192 @@
+{
+  "animations": {
+    "entrance": {
+      "fadeIn": {
+        "name": "Fade In",
+        "duration": "0.6s",
+        "easing": "ease-out",
+        "from": { "opacity": 0 },
+        "to": { "opacity": 1 }
+      },
+      "slideInUp": {
+        "name": "Slide In Up",
+        "duration": "0.7s",
+        "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "from": { "opacity": 0, "transform": "translateY(40px)" },
+        "to": { "opacity": 1, "transform": "translateY(0)" }
+      },
+      "slideInDown": {
+        "name": "Slide In Down",
+        "duration": "0.7s",
+        "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "from": { "opacity": 0, "transform": "translateY(-40px)" },
+        "to": { "opacity": 1, "transform": "translateY(0)" }
+      },
+      "slideInLeft": {
+        "name": "Slide In Left",
+        "duration": "0.7s",
+        "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "from": { "opacity": 0, "transform": "translateX(-60px)" },
+        "to": { "opacity": 1, "transform": "translateX(0)" }
+      },
+      "slideInRight": {
+        "name": "Slide In Right",
+        "duration": "0.7s",
+        "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "from": { "opacity": 0, "transform": "translateX(60px)" },
+        "to": { "opacity": 1, "transform": "translateX(0)" }
+      },
+      "zoomIn": {
+        "name": "Zoom In",
+        "duration": "0.6s",
+        "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "from": { "opacity": 0, "transform": "scale(0.9)" },
+        "to": { "opacity": 1, "transform": "scale(1)" }
+      },
+      "bounceIn": {
+        "name": "Bounce In",
+        "duration": "0.8s",
+        "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "from": { "opacity": 0, "transform": "scale(0.3)" },
+        "to": { "opacity": 1, "transform": "scale(1)" }
+      },
+      "rotateIn": {
+        "name": "Rotate In",
+        "duration": "0.6s",
+        "easing": "ease-out",
+        "from": { "opacity": 0, "transform": "rotate(-10deg) scale(0.9)" },
+        "to": { "opacity": 1, "transform": "rotate(0) scale(1)" }
+      },
+      "fadeInUp": {
+        "name": "Fade In Up",
+        "duration": "0.6s",
+        "easing": "ease-out",
+        "from": { "opacity": 0, "transform": "translateY(20px)" },
+        "to": { "opacity": 1, "transform": "translateY(0)" }
+      }
+    },
+    "interactive": {
+      "hover": {
+        "name": "Hover Scale",
+        "duration": "0.3s",
+        "easing": "ease-out",
+        "from": { "transform": "scale(1)" },
+        "to": { "transform": "scale(1.05)" }
+      },
+      "hoverLift": {
+        "name": "Hover Lift",
+        "duration": "0.4s",
+        "easing": "ease-out",
+        "from": { "transform": "translateY(0)", "boxShadow": "0 10px 30px rgba(0,0,0,0.1)" },
+        "to": { "transform": "translateY(-8px)", "boxShadow": "0 20px 50px rgba(0,0,0,0.2)" }
+      },
+      "pulse": {
+        "name": "Pulse",
+        "duration": "2s",
+        "easing": "ease-in-out",
+        "keyframes": "0% { opacity: 1 } 50% { opacity: 0.6 } 100% { opacity: 1 }"
+      },
+      "glow": {
+        "name": "Glow Effect",
+        "duration": "2s",
+        "easing": "ease-in-out",
+        "keyframes": "0% { boxShadow: 0 0 5px rgba(255,255,255,0.5) } 50% { boxShadow: 0 0 20px rgba(255,255,255,1) } 100% { boxShadow: 0 0 5px rgba(255,255,255,0.5) }"
+      },
+      "shimmer": {
+        "name": "Shimmer",
+        "duration": "2s",
+        "easing": "linear",
+        "keyframes": "0% { backgroundPosition: -1000px 0 } 100% { backgroundPosition: 1000px 0 }"
+      }
+    },
+    "exit": {
+      "fadeOut": {
+        "name": "Fade Out",
+        "duration": "0.4s",
+        "easing": "ease-in",
+        "from": { "opacity": 1 },
+        "to": { "opacity": 0 }
+      },
+      "slideOutUp": {
+        "name": "Slide Out Up",
+        "duration": "0.5s",
+        "easing": "ease-in",
+        "from": { "opacity": 1, "transform": "translateY(0)" },
+        "to": { "opacity": 0, "transform": "translateY(-40px)" }
+      },
+      "slideOutDown": {
+        "name": "Slide Out Down",
+        "duration": "0.5s",
+        "easing": "ease-in",
+        "from": { "opacity": 1, "transform": "translateY(0)" },
+        "to": { "opacity": 0, "transform": "translateY(40px)" }
+      },
+      "zoomOut": {
+        "name": "Zoom Out",
+        "duration": "0.4s",
+        "easing": "ease-in",
+        "from": { "opacity": 1, "transform": "scale(1)" },
+        "to": { "opacity": 0, "transform": "scale(0.9)" }
+      }
+    },
+    "sections": {
+      "heroReveal": {
+        "name": "Hero Section Reveal",
+        "children": ["slideInUp", "fadeIn"],
+        "stagger": "0.15s",
+        "delay": "0.3s"
+      },
+      "cardGrid": {
+        "name": "Card Grid Stagger",
+        "children": ["fadeInUp", "zoomIn"],
+        "stagger": "0.1s",
+        "delay": "0s"
+      },
+      "textReveal": {
+        "name": "Text Reveal",
+        "children": ["slideInLeft", "fadeIn"],
+        "stagger": "0.05s",
+        "delay": "0s"
+      }
+    }
+  },
+  "presets": {
+    "premium": {
+      "description": "Premium spa-like animations with smooth curves",
+      "animations": ["slideInUp", "fadeInUp", "zoomIn", "hoverLift"],
+      "defaults": {
+        "duration": "0.6s",
+        "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+      }
+    },
+    "luxury": {
+      "description": "Luxury brand animations - subtle and elegant",
+      "animations": ["fadeInUp", "hover", "glow"],
+      "defaults": {
+        "duration": "0.8s",
+        "easing": "ease-out"
+      }
+    },
+    "dynamic": {
+      "description": "Dynamic and energetic animations",
+      "animations": ["bounceIn", "slideInLeft", "slideInRight", "rotateIn"],
+      "defaults": {
+        "duration": "0.7s",
+        "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+      }
+    }
+  },
+  "timing": {
+    "fast": "0.3s",
+    "normal": "0.6s",
+    "slow": "0.9s",
+    "verySlow": "1.2s"
+  },
+  "easing": {
+    "smooth": "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+    "ease": "ease-out",
+    "bounce": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+    "smooth-in": "cubic-bezier(0.42, 0, 1, 1)",
+    "smooth-out": "cubic-bezier(0, 0, 0.58, 1)"
+  }
+}
